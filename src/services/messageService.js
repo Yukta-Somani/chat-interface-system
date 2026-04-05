@@ -17,7 +17,7 @@ async function getUserRole(chatId, userId) {
 }
 
 async function sendMessage({ chatId, senderId, content, type }) {
-  // 🔐 Step 1: Check role
+  //  Step 1: Check role
   const role = await getUserRole(chatId, senderId);
 
   if (!role) {
@@ -28,7 +28,7 @@ async function sendMessage({ chatId, senderId, content, type }) {
     throw new Error("Permission denied: READ_ONLY user cannot send messages");
   }
 
-  // ✅ Step 2: Save message
+  // Step 2: Save message
   const messageId = uuidv4();
 
   await pool.query(
